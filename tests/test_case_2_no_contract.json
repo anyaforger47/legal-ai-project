@@ -1,0 +1,14 @@
+{
+  "case_id": "TC2",
+  "case_type": "contract",
+  "submitter_role": "plaintiff",
+  "jurisdiction": "india",
+
+  "contract_present": false,
+  "claim_type": "non_payment",
+
+  "evidence_list": ["invoice"],
+  "counterparty_response": true,
+
+  "narrative_text": "Payment was not made."
+}

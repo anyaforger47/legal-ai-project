@@ -1,0 +1,14 @@
+{
+  "case_id": "TC3",
+  "case_type": "contract",
+  "submitter_role": "plaintiff",
+  "jurisdiction": "india",
+
+  "contract_present": true,
+  "claim_type": "delay",
+
+  "evidence_list": [],
+  "counterparty_response": true,
+
+  "narrative_text": "There was a delay in performance."
+}

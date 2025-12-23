@@ -1,0 +1,14 @@
+{
+  "case_id": "TC1",
+  "case_type": "contract",
+  "submitter_role": "plaintiff",
+  "jurisdiction": "india",
+
+  "contract_present": true,
+  "claim_type": "non_payment",
+
+  "evidence_list": ["email"],
+  "counterparty_response": false,
+
+  "narrative_text": "The defendant failed to pay despite reminders."
+}

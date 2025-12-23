@@ -1,12 +1,13 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
+import threading
 
 app = FastAPI()
 
-classifier = None  # 👈 do NOT load model at startup
+classifier = None
 
 
-def get_classifier():
+def load_model():
     global classifier
     if classifier is None:
         from transformers import pipeline
@@ -14,7 +15,13 @@ def get_classifier():
             "sentiment-analysis",
             model="distilbert-base-uncased-finetuned-sst-2-english"
         )
-    return classifier
+
+
+# 🔥 preload model in background after startup
+@app.on_event("startup")
+def startup_event():
+    thread = threading.Thread(target=load_model)
+    thread.start()
 
 
 class CaseInput(BaseModel):
@@ -23,6 +30,11 @@ class CaseInput(BaseModel):
 
 @app.post("/analyze-case")
 def analyze_case(data: CaseInput):
-    clf = get_classifier()   # 👈 model loads only on first request
-    result = clf(data.narrative_text)
+    if classifier is None:
+        return {
+            "status": "WARMING_UP",
+            "message": "Model is loading, please retry in 20 seconds"
+        }
+
+    result = classifier(data.narrative_text)
     return {"result": result}
